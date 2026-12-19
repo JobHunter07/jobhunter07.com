@@ -1,0 +1,38 @@
+# JobHunter07
+
+> JobHunter07 is a two-sided hiring system. Either side hunts, neither is prey, and the target is always the role. Job seekers use it free forever. Employers and recruiters (Talent Hunters) post the whole hunt up front — pay range, remote terms, must-have skills, and the full interview process — and get gated matches instead of a pile of resumes.
+
+## For job seekers (free forever)
+
+- Hunt app: https://hunt.jobhunter07.com — build a Work Profile once, set your pay floor with Know Your Range, and see only roles that clear your hard gates: pay, remote terms, contract shape, work authorization, and availability.
+- Inbox Hunts turns recruiter email into target cards scored against your gates, so cold outreach gets judged by your data, not recruiter hope.
+- Connect your AI agent: seekers can connect their own AI agent to fill out their profile, import a resume or LinkedIn export, and compute their pay range. The agent gets a per-seeker API key from the AI Agents page inside the Hunt app. JobHunter07 never connects to your bank; your agent brings the numbers through its own connections.
+
+## For Talent Hunters (employers and recruiters)
+
+- Bounty app: https://bounty.jobhunter07.com — post a Need with the full pay range, remote terms, must-have skills, and every interview step up front. Matching runs the moment a Need posts: five hard gates first, then a 0–100 Fit Score. 80+ sends a match card, 65–79 is held for review, below 65 is no match.
+- Every stage runs on a 48-hour reply clock, so neither side gets ghosted.
+- 7-day free trial, card required — cancel before day 7 and pay nothing. After the trial, Founding Member pricing is open for a limited time: cohorts of 25 members at $50, $75, $100, and $125 per month, locked for life while subscribed, with unlimited use. Regular plans open after the Founding Member program closes.
+- Founding Member plans: https://bounty.jobhunter07.com/#p=plans
+- Recruiters are welcome as Talent Hunters. There is no per-placement fee.
+
+## Support
+
+- $7 one-time Supporter ("Fuel The Hunt"), no subscription: https://buy.stripe.com/9B64gz33fdXq3aS0Zd4Ja0p
+- Sponsor the blog: https://blog.jobhunter07.com/sponsor/
+
+## How matching works
+
+1. Five binary hard gates: pay against the seeker's floor (total compensation), remote terms, contract shape, work authorization, and availability.
+2. A 0–100 Fit Score for roles that clear every gate: gap coverage, skill depth and recency, seniority, preferences, and availability and speed.
+3. The whole interview process is collected up front and scored, so neither side walks into a surprise process.
+
+## Key pages
+
+- Home: https://jobhunter07.com
+- Seekers: https://hunt.jobhunter07.com
+- Talent Hunters: https://bounty.jobhunter07.com
+- Blog: https://blog.jobhunter07.com
+- The book, The Employment Collapse: https://blog.jobhunter07.com/book/
+- Slack community: https://blog.jobhunter07.com/slack/
+- Contact: brian@jobhunter07.com
