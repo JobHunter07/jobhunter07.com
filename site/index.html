@@ -92,6 +92,25 @@ footer{background:var(--white);border-top:3px solid var(--sage-light);padding:36
   nav{display:none}
 }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7LRV8BTZJ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-Z7LRV8BTZJ');
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","zuqmo5l6h9");
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]');if(!a)return;
+  var dest='other';
+  if(a.href.indexOf('hunt.jobhunter07.com')>-1)dest='hunt';
+  else if(a.href.indexOf('bounty.jobhunter07.com')>-1)dest=a.hash==='#p=plans'?'founding_plans':'bounty';
+  else if(a.href.indexOf('buy.stripe.com')>-1)dest='supporter_checkout';
+  else if(a.href.indexOf('blog.jobhunter07.com/slack')>-1)dest='slack';
+  else if(a.href.indexOf('blog.jobhunter07.com')>-1)dest='blog';
+  gtag('event','root_cta_click',{destination:dest,link_text:(a.textContent||'').trim().slice(0,60)});
+});
+</script>
 </head>
 <body>
 <header>
