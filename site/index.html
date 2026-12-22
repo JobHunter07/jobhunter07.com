@@ -95,11 +95,13 @@ footer{background:var(--white);border-top:3px solid var(--sage-light);padding:36
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7LRV8BTZJ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-Z7LRV8BTZJ');
+gtag('js',new Date());gtag('config','G-Z7LRV8BTZJ',{site:'root',signed_in:'no',app_version:'2.0.0',page_type:'front_door'});
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window,document,"clarity","script","zuqmo5l6h9");
+window.clarity('set','site','root');window.clarity('set','signed_in','no');
+window.clarity('set','app_version','2.0.0');window.clarity('set','page_type','front_door');
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href]');if(!a)return;
   var dest='other';
@@ -107,8 +109,13 @@ document.addEventListener('click',function(e){
   else if(a.href.indexOf('bounty.jobhunter07.com')>-1)dest=a.hash==='#p=plans'?'founding_plans':'bounty';
   else if(a.href.indexOf('buy.stripe.com')>-1)dest='supporter_checkout';
   else if(a.href.indexOf('blog.jobhunter07.com/slack')>-1)dest='slack';
+  else if(a.href.indexOf('feedback.jobhunter07.com')>-1)dest='feedback';
   else if(a.href.indexOf('blog.jobhunter07.com')>-1)dest='blog';
-  gtag('event','root_cta_click',{destination:dest,link_text:(a.textContent||'').trim().slice(0,60)});
+  var params={site:'root',signed_in:'no',app_version:'2.0.0',page_type:'front_door',destination:dest,link_text:(a.textContent||'').trim().slice(0,60)};
+  if(a.protocol==='http:'||a.protocol==='https:')params.link_url=a.href;
+  gtag('event','cta_click',params);
+  gtag('event','root_cta_click',params);
+  if(a.hostname&&a.hostname!==location.hostname)gtag('event','outbound_click',params);
 });
 </script>
 </head>
