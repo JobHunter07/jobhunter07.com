@@ -5,6 +5,7 @@
   "description": "JobHunter07 root front door \u2014 static site, One-and-Done Matching.",
   "scripts": {
     "build": "node build.mjs",
-    "check:theme": "node scripts/check_theme.mjs root"
+    "check:theme": "node scripts/check_theme.mjs root",
+    "check:support-link": "node scripts/check_support_link.mjs"
   }
 }
