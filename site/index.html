@@ -24,8 +24,12 @@
 </script>
 <style>
 :root{
-  --sage:#446B54; --sage-light:#dfe9dd; --sage-pale:#eef3ee; --ink:#152A1F;
-  --fire:#B96A32; --fire-dark:#9a5526; --gold:#C9932B; --white:#ffffff; --muted:#4c5f53;
+  /* --jh-* theme tokens (plans#11): defaults = current look, pixel-identical. */
+  --jh-canvas:#eef3ee; --jh-card:#ffffff; --jh-recessed:#dfe9dd; --jh-border:#dfe9dd;
+  --jh-ink:#152A1F; --jh-muted:#4c5f53; --jh-cta:#B96A32; --jh-secondary:#446B54;
+  --jh-sage:#446B54; --jh-ochre:#C9932B; --jh-plum:#6E5873; --jh-header:#152A1F; --jh-radius:16px;
+  --sage:var(--jh-sage); --sage-light:var(--jh-border); --sage-pale:var(--jh-canvas); --ink:var(--jh-ink);
+  --fire:var(--jh-cta); --fire-dark:#9a5526; --gold:var(--jh-ochre); --white:var(--jh-card); --muted:var(--jh-muted);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"DM Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sage-pale);line-height:1.55}
@@ -118,6 +122,42 @@ document.addEventListener('click',function(e){
   if(a.hostname&&a.hostname!==location.hostname)gtag('event','outbound_click',params);
 });
 </script>
+<script>/*jh-theme*//* JobHunter07 theme loader (plans#11, Lane C). Pre-paint, no FOUC:
+   cached theme applies synchronously; hub fetch updates + caches.
+   Logged-out: ONE global public theme. Logged-in: personal global,
+   per-site override wins. Any failure / unreadable contrast -> default
+   preset (current sage/orange look, pixel-identical). */
+(function(){var SITE='root';
+var KEYS=['--jh-canvas','--jh-card','--jh-recessed','--jh-border','--jh-ink','--jh-muted','--jh-cta','--jh-secondary','--jh-sage','--jh-ochre','--jh-plum','--jh-header','--jh-radius'];
+function lum(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var v=[0,2,4].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]}
+function contrast(a,b){try{var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}catch(e){return 0}}
+function valid(t){if(!t||typeof t!=='object')return false;var d=document.documentElement,cs=getComputedStyle(d);
+function g(k){return t[k]||cs.getPropertyValue(k).trim()}
+var pairs=[['--jh-ink','--jh-canvas'],['--jh-ink','--jh-card'],['--jh-muted','--jh-canvas'],['--jh-muted','--jh-card']];
+for(var i=0;i<pairs.length;i++){var fg=g(pairs[i][0]),bg=g(pairs[i][1]);
+if(!/^#[0-9a-fA-F]{3,6}$/.test(fg)||!/^#[0-9a-fA-F]{3,6}$/.test(bg))return false;
+if(contrast(fg,bg)<4.5)return false}return true}
+function apply(t){if(!valid(t))return false;var d=document.documentElement;
+KEYS.forEach(function(k){if(t[k]&&(/^(#[0-9a-fA-F]{3,8}|\d+(\.\d+)?px)$/.test(t[k])))d.style.setProperty(k,t[k])});
+d.setAttribute('data-jh-theme','custom');return true}
+window.__jhTheme={apply:apply,contrast:contrast,valid:valid,site:SITE};
+try{var c=localStorage.getItem('jh-theme-v1:'+SITE);if(c)apply(JSON.parse(c).tokens)}catch(e){}
+function token(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(/^sb-.*-auth-token$/.test(k)){var s=JSON.parse(localStorage.getItem(k));if(s&&s.access_token)return s.access_token}}}catch(e){}return null}
+function pick(j){if(!j)return null;var th=j.theme||j;var raw=th.tokens||th;if(!raw)return null;
+var t={};Object.keys(raw).forEach(function(k){t[k.indexOf('--jh-')===0?k:'--jh-'+k]=raw[k]});
+if(th.radius!=null)t['--jh-radius']=(typeof th.radius==='number'?th.radius+'px':th.radius);
+return t}
+function load(){var tk=token();var url='https://themes.jobhunter07.com/api/theme/resolve?site=root';
+var ctl=('AbortController'in window)?new AbortController():null;
+var timer=ctl?setTimeout(function(){ctl.abort()},4000):null;
+fetch(url,{headers:tk?{Authorization:'Bearer '+tk}:{},signal:ctl?ctl.signal:undefined,credentials:'include'})
+.then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw 0;return r.json()})
+.then(function(j){var t=pick(j);if(t&&apply(t)){try{localStorage.setItem('jh-theme-v1:'+SITE,JSON.stringify({tokens:t,at:Date.now()}))}catch(e){}}})
+.catch(function(){/* hub absent/down: default preset stands, zero regression */})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+})();
+</script>
 </head>
 <body>
 <header>
@@ -130,7 +170,6 @@ document.addEventListener('click',function(e){
       <a href="https://blog.jobhunter07.com">Blog</a>
       <a href="https://blog.jobhunter07.com/slack/">Slack</a>
       <a href="https://feedback.jobhunter07.com/">Feedback</a>
-      <a href="https://support.jobhunter07.com/">Support</a>
     </nav>
   </div>
 </header>
@@ -237,6 +276,7 @@ document.addEventListener('click',function(e){
     <div class="footer-links">
       <a href="https://blog.jobhunter07.com">Blog</a>
       <a href="https://blog.jobhunter07.com/slack/">Slack</a>
+      <a href="https://themes.jobhunter07.com">Theme</a>
       <a href="https://hunt.jobhunter07.com">Hunt</a>
       <a href="https://bounty.jobhunter07.com">Bounty</a>
       <a href="mailto:brian@jobhunter07.com">brian@jobhunter07.com</a>

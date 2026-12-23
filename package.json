@@ -2,8 +2,9 @@
   "name": "jobhunter07-com",
   "version": "2.0.0",
   "private": true,
-  "description": "JobHunter07 root front door — static site, One-and-Done Matching.",
+  "description": "JobHunter07 root front door \u2014 static site, One-and-Done Matching.",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "check:theme": "node scripts/check_theme.mjs root"
   }
 }
