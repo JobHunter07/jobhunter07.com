@@ -14,7 +14,7 @@ ok(html.includes('jh-theme-v1:'), 'localStorage cache');
 ok(html.includes('4.5'), 'contrast guard 4.5');
 // tokens defined with current-look defaults
 const defaults = site === 'root'
-  ? { '--jh-canvas': '#eef3ee', '--jh-card': '#ffffff', '--jh-ink': '#152A1F', '--jh-cta': '#B96A32', '--jh-sage': '#446B54' }
+  ? { '--jh-canvas': '#eef3ee', '--jh-card': '#ffffff', '--jh-ink': '#152A1F', '--jh-cta': '#C75109', '--jh-sage': '#446B54' }
   : { '--jh-canvas': '#FAF6EE', '--jh-card': '#FFFDF8', '--jh-ink': '#22301F', '--jh-cta': '#B96A32', '--jh-secondary': '#446B54', '--jh-ochre': '#C9932B' };
 for (const [k, v] of Object.entries(defaults))
   ok(new RegExp(k + '\\s*:\\s*' + v, 'i').test(css), `default ${k}=${v} (current look)`);
