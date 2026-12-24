@@ -97,7 +97,7 @@
     if (!slot) return;
     slot.innerHTML = '';
     var light = slot.getAttribute('data-sso-theme') === 'light';
-    var btnStyle = light ? 'background:none;border:1px solid #446b54;color:#2f4d3a;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit' : 'color:#fff;border-color:rgba(255,255,255,.5)';
+    var btnStyle = light ? 'background:none;border:1px solid #446b54;color:#2f4d3a;border-radius:8px;padding:8px 14px;min-height:48px;cursor:pointer;font:inherit' : 'color:#fff;border-color:rgba(255,255,255,.5)';
     if (!session) {
       var btn = el('<button type="button" class="btn ghost">Sign In</button>'); btn.setAttribute('style', btnStyle);
       btn.addEventListener('click', openDialog);
@@ -105,17 +105,44 @@
       return;
     }
     var meta = session.user.user_metadata || {};
-    var label = (meta.full_name || meta.name || 'Account').split(' ')[0];
+    /* Hunt chip (Refs #23): Google puts the photo on user_metadata as
+     * avatar_url (Supabase) / picture (Google). Root used to read only
+     * the name, hence the plain "Brian" box. */
+    var fullName = meta.full_name || meta.name || session.user.email || 'Account';
+    var picture = meta.avatar_url || meta.picture || '';
+    var initials = fullName.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join('') || 'A';
     var wrap = el('<span style="position:relative;display:inline-block"></span>');
-    var btn2 = el('<button type="button" class="btn ghost" aria-haspopup="menu"></button>'); btn2.setAttribute('style', btnStyle);
-    btn2.textContent = label;
+    var btn2 = el('<button type="button" class="btn ghost" aria-haspopup="menu" aria-expanded="false"></button>');
+    btn2.setAttribute('style', btnStyle + ';display:inline-flex;align-items:center;gap:9px;min-height:48px;border-radius:999px;padding:5px 12px 5px 5px');
+    btn2.title = session.user.email || '';
+    var avatarStyle = 'width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:#446B54;color:#fff;font-weight:700;font-size:14px;border:2px solid #E9D9AE;object-fit:cover';
+    var avatar = el('<span aria-hidden="true"></span>');
+    avatar.setAttribute('style', avatarStyle);
+    avatar.textContent = initials;
+    if (picture) {
+      var img = document.createElement('img');
+      img.setAttribute('style', avatarStyle);
+      img.alt = fullName + ' profile photo';
+      img.referrerPolicy = 'no-referrer';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      /* Broken/expired photo URL: swap back to sage initials, never a broken image. */
+      img.onerror = function () { img.replaceWith(avatar); };
+      img.src = picture;
+      btn2.appendChild(img);
+    } else {
+      btn2.appendChild(avatar);
+    }
+    var nameEl = el('<b style="font-size:14px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>');
+    nameEl.textContent = fullName;
+    btn2.appendChild(nameEl);
+    btn2.appendChild(el('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'));
     var menu = el('<span role="menu" style="display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:#1c2b21;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:8px;min-width:220px;z-index:60;text-align:left"></span>');
     menu.innerHTML =
       '<a role="menuitem" style="display:block;padding:8px 10px;color:inherit;text-decoration:none" href="https://themes.jobhunter07.com">Themes &amp; Settings</a>' +
       '<a role="menuitem" style="display:block;padding:8px 10px;color:inherit;text-decoration:none" href="https://hunt.jobhunter07.com">Your Hunt</a>' +
       '<button type="button" data-sso-out style="display:block;width:100%;text-align:left;padding:8px 10px;background:none;border:0;color:inherit;cursor:pointer;font:inherit">Sign Out</button>' +
       '<button type="button" data-sso-out-all style="display:block;width:100%;text-align:left;padding:8px 10px;background:none;border:0;color:inherit;cursor:pointer;font:inherit">Sign Out Everywhere</button>';
-    btn2.addEventListener('click', function () { menu.style.display = menu.style.display === 'none' ? 'block' : 'none'; });
+    btn2.addEventListener('click', function () { var open = menu.style.display === 'none'; menu.style.display = open ? 'block' : 'none'; btn2.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     menu.querySelector('[data-sso-out]').addEventListener('click', function () { signOut(false); });
     menu.querySelector('[data-sso-out-all]').addEventListener('click', function () { signOut(true); });
     wrap.appendChild(btn2); wrap.appendChild(menu); slot.appendChild(wrap);
