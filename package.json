@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "check:theme": "node scripts/check_theme.mjs root",
-    "check:support-link": "node scripts/check_support_link.mjs"
+    "check:support-link": "node scripts/check_support_link.mjs",
+    "check:og": "node scripts/check_og.mjs",
+    "check": "npm run check:theme && npm run check:support-link && npm run check:og"
   }
 }
