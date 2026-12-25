@@ -1,0 +1,5 @@
+- [x] Live check all items; before screenshots desktop/iPad/phone light/dark
+- [x] TDD check_root_clarity red (19 FAIL) then green; wired into npm run check
+- [x] Build items 1,3,4,5,6,7 (item 2 skipped per Brian)
+- [x] Visual compare after shots, overflow 0 all views
+- [ ] PR Refs #25, merge green, deploy, E2E live
