@@ -6,7 +6,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 const html = readFileSync('site/index.html', 'utf8');
 const IMG = 'site/og-root-v3.png';
 const URL_ = 'https://jobhunter07.com/og-root-v3.png';
-const ALT = 'JobHunter07 — Either Side Hunts. Neither Is Prey. Pay up front, five hard gates, a 48-hour reply clock, $0 for seekers.';
+const ALT = 'JobHunter07 — Either Side Hunts. Neither Is Prey. Pay shown up front, five hard gates, a 48-hour reply clock, $0 for seekers.';
 let fail = 0;
 const ok = (c, m) => { console.log((c ? 'ok  ' : 'FAIL') + ' ' + m); if (!c) fail++; };
 const meta = (attr, name) => {
