@@ -1,0 +1,4 @@
+- [x] check_motion.mjs red first
+- [x] tokens + AnimatedNumber/MotionReveal
+- [x] harness + build
+- [ ] Brian iPad visual check
