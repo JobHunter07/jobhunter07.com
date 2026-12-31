@@ -8,9 +8,10 @@
     "check:theme": "node scripts/check_theme.mjs root",
     "check:support-link": "node scripts/check_support_link.mjs",
     "check:og": "node scripts/check_og.mjs",
-    "check": "npm run check:theme && npm run check:support-link && npm run check:og && npm run check:avatar && npm run check:clarity && npm run check:motion",
+    "check": "npm run check:theme && npm run check:support-link && npm run check:og && npm run check:avatar && npm run check:clarity && npm run check:motion && npm run check:refund",
     "check:avatar": "node scripts/check_avatar_chip.mjs",
     "check:clarity": "node scripts/check_root_clarity.mjs",
-    "check:motion": "node scripts/check_motion.mjs"
+    "check:motion": "node scripts/check_motion.mjs",
+    "check:refund": "node scripts/check_refund_routes.mjs"
   }
 }
