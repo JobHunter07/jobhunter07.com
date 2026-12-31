@@ -130,17 +130,40 @@ footer{background:var(--white);border-top:3px solid var(--sage-light);padding:va
 .btn:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){.jh-motion{animation:none!important;transition:none!important}.btn:active{transform:none}}
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7LRV8BTZJ"></script>
+<script src="/consent.js"></script>
 <script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-Z7LRV8BTZJ',{site:'root',signed_in:'no',app_version:'2.0.0',page_type:'front_door'});
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window,document,"clarity","script","zuqmo5l6h9");
-window.clarity('set','site','root');window.clarity('set','signed_in','no');
-window.clarity('set','app_version','2.0.0');window.clarity('set','page_type','front_door');
+/* MAIN-05: GA4/Clarity load ONLY after opt-in for their category.
+   IDs are the existing public root IDs; consent.js owns the choice,
+   exclusions (automated/internal/preview/localhost) and DNT/GPC. */
+var jh07GaLoaded=false,jh07ClarityLoaded=false;
+function gtag(){(window.dataLayer=window.dataLayer||[]).push(arguments);}
+function jh07LoadTrackers(){
+  if(!window.JH07Consent)return;
+  if(window.JH07Consent.trackerAllowed('analytics')&&!jh07GaLoaded){
+    jh07GaLoaded=true;window['ga-disable-G-Z7LRV8BTZJ']=false;
+    var s=document.createElement('script');s.async=1;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-Z7LRV8BTZJ';
+    document.head.appendChild(s);
+    gtag('js',new Date());gtag('config','G-Z7LRV8BTZJ',{site:'root',signed_in:'no',app_version:'2.0.0',page_type:'front_door'});
+  }
+  if(!window.JH07Consent.trackerAllowed('analytics'))window['ga-disable-G-Z7LRV8BTZJ']=true;
+  if(window.JH07Consent.trackerAllowed('recording')&&!jh07ClarityLoaded){
+    jh07ClarityLoaded=true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window,document,"clarity","script","zuqmo5l6h9");
+    window.clarity('set','site','root');window.clarity('set','signed_in','no');
+    window.clarity('set','app_version','2.0.0');window.clarity('set','page_type','front_door');
+  }
+  if(!window.JH07Consent.trackerAllowed('recording')&&window.clarity){
+    try{window.clarity('consent',false);}catch(e){}
+  }
+}
+jh07LoadTrackers();
+window.addEventListener('jh07-consent',jh07LoadTrackers);
 document.addEventListener('click',function(e){
+  if(!jh07GaLoaded)return;
   var a=e.target.closest('a[href]');if(!a)return;
   var dest='other';
   if(a.href.indexOf('hunt.jobhunter07.com')>-1)dest='hunt';
@@ -344,6 +367,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms</a>
       <a href="/refund">Refund Policy</a>
+      <a href="/privacy" data-jh07-consent-open>Privacy Choices</a>
       <a href="mailto:brian@jobhunter07.com">brian@jobhunter07.com</a>
     </div>
     <p class="byline">Built by Brian Davis, After His Own Long Job Hunts. #JobHunter07</p>
